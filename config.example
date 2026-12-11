@@ -1,0 +1,33 @@
+# Copia este archivo a "config.env" y rellena tus datos.
+#   cp config.example config.env
+#
+# config.env NO se sube a git (está en .gitignore).
+# El token da control total de tu bot: no lo compartas ni lo subas a ningún sitio.
+
+# --- Telegram (obligatorio para recibir alertas) ---
+# Token que te da @BotFather al crear el bot.
+TG_TOKEN=
+
+# Tu chat id (número). Obténlo visitando:
+#   https://api.telegram.org/bot<TU_TOKEN>/getUpdates
+# tras enviarle un mensaje a tu bot. Busca "chat":{"id": ...}
+TG_CHAT=
+
+# --- Opcionales (puedes dejarlos como están) ---
+# Dirección donde IP Webcam sirve el stream (host:puerto).
+VIG_HOST=127.0.0.1:8080
+
+# Carpeta donde se guardan los clips.
+VIG_CARPETA=~/vigilancia
+
+# Sensibilidad de movimiento (mayor = menos sensible).
+VIG_UMBRAL_MOV=12.0
+
+# Sensibilidad de sonido (mayor = menos sensible).
+VIG_UMBRAL_SON=1500.0
+
+# Segundos mínimos entre un clip y el siguiente.
+VIG_COOLDOWN=20
+
+# Duración de cada clip en segundos.
+VIG_DURACION=8

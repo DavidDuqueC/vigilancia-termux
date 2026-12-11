@@ -1,0 +1,11 @@
+# Credenciales: NUNCA subir
+config.env
+
+# Clips y registros generados
+vigilancia/
+*.mp4
+*.log
+
+# Temporales de Python
+__pycache__/
+*.pyc

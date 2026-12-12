@@ -158,6 +158,44 @@ Puedes cambiar la sensibilidad y otros parámetros en `config.env`:
 
 ---
 
+## Arrancar todo en segundo plano
+
+Para lanzar la vigilancia y dejarla corriendo sin ocupar la terminal, ejecuta
+**desde la app Termux en el teléfono** (no por SSH):
+
+```bash
+bash arrancar.sh
+```
+
+Esto activa `termux-wake-lock`, lanza `vigilante.py` con `nohup` y arranca el
+control de batería. Sobrevive a cerrar la terminal y apagar la pantalla, pero
+**no** a reiniciar el teléfono (para eso instala la app **Termux:Boot**).
+
+Comprobar y detener:
+```bash
+cat ~/vigilante.log
+pkill -f vigilante.py
+```
+
+---
+
+## Control de batería (opcional, requiere root)
+
+Para un teléfono enchufado 24/7, `bateria.sh` corta la carga al 80% y la reanuda
+al 75%, para no mantener la batería siempre al 100% (lo que la degrada):
+
+```bash
+bash setup_bateria.sh
+```
+
+Requiere root (`su`). Ajusta `MAX` y `MIN` dentro de `bateria.sh` si quieres otra
+franja. Ver registro: `cat ~/bateria.log`.
+
+> El control usa `/sys/class/power_supply/battery/battery_charging_enabled`.
+> No todos los kernels lo exponen; comprueba que exista en tu dispositivo.
+
+---
+
 ## Seguridad
 
 - Tu `config.env` con el token **no** se sube a git (está en `.gitignore`).
